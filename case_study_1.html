@@ -3,57 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Primary Meta Tags -->
     <title>Establishing the Zooniverse Design System - Sean Miller UX Case Study</title>
-    <link rel="icon" type="image/x-icon" href="Logos/SeanMiller.ico">
-    <meta name="title" content="Zooniverse Landing Page & Design System - Sean Miller UX Case Study">
     <meta name="description" content="Establishing a scalable design system and refreshing the homepage for the world's largest citizen science platform, turning years of design debt into intentional consistency.">
-    <meta name="keywords" content="Design Systems, UX Design, Information Architecture, Visual Design, Citizen Science, Platform Design">
     <meta name="author" content="Sean Miller">
-    
-    <!-- Google Fonts -->
+    <link rel="canonical" href="https://sean-miller26.github.io/case_study_1.html">
+    <link rel="icon" href="favicon.ico" sizes="any">
+
+    <!-- Link previews (LinkedIn, Slack, email, etc.) -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Sean Miller — Product Design">
+    <meta property="og:title" content="Establishing the Zooniverse Design System - Sean Miller UX Case Study">
+    <meta property="og:description" content="Establishing a scalable design system and refreshing the homepage for the world's largest citizen science platform, turning years of design debt into intentional consistency.">
+    <meta property="og:url" content="https://sean-miller26.github.io/case_study_1.html">
+    <meta property="og:image" content="https://sean-miller26.github.io/Images/og/design-system.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Stylesheet -->
     <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <!-- Header -->
     <header>
         <nav>
-            <div class="logo">
-                <a href="index.html">
-                <img src=Logos/SM_Logo_Navy.png
-                alt="Sean Miller">
-                <class="logo"></a></class>
-            </div>
+            <a class="logo" href="index.html"><img src="Logos/SM_Logo_Navy.png" alt="Sean Miller — home" width="45" height="20"></a>
             <ul class="nav-links">
-                <li><a href="index.html#recent%20work">Recent Work</a></li>
+                <li><a href="index.html#work">Recent Work</a></li>
                 <li><a href="index.html#about">About</a></li>
                 <li><a href="index.html#experience">Experience</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="main">
         <!-- Hero Section -->
         <section class="case-study-hero">
             <div class="case-study-hero-content">
                 <div class="case-study-hero-image">
-                    <img src="Images/Design%20System%20Laptop%20Mock.png" 
-                    alt="Zooniverse Design System">
+                    <img src="Images/Design%20System%20Laptop%20Mock.webp" 
+                    alt="Zooniverse Design System" width="1200" height="751">
                 </div>
                 <div class="case-study-hero-text">
                     <div class="card-sponsors">
-                        <img src="Logos/zooniverse-word-teal.png" alt="Zooniverse" class="card-sponsor-logo" style="height: 16px;">
+                        <img src="Logos/zooniverse-word-teal.png" alt="Zooniverse" class="card-sponsor-logo" width="420" height="48">
                         <div class="card-sponsor-separator"></div>
-                        <img src="Logos/Google_logo.svg" alt="Google" class="card-sponsor-logo" style="height: 20px;">
+                        <img src="Logos/Google_logo.svg" alt="Google" class="card-sponsor-logo logo-google" width="272" height="92">
                     </div>
                     
-                    <h1 style="font-size: 2.5rem; margin-bottom: 2rem; text-align: left;">Establishing the Zooniverse Design System</h1>
+                    <h1 class="title-lg">Establishing the Zooniverse Design System</h1>
                     
                     <div class="case-study-meta">
                         <div class="meta-row">
@@ -63,7 +64,6 @@
                         <div class="meta-row">
                             <span class="meta-label">Scope:</span>
                             <span class="meta-value">Design system, systems thinking</span>
-                        </div>
                         </div>
                         <div class="meta-row">
                             <span class="meta-label">Outcome:</span>
@@ -76,8 +76,8 @@
 
         <!-- Overview -->
         <section class="section-colored">
-            <div style="max-width: 800px; margin: 0 auto;">
-                <h2 style="text-align: center; margin-bottom: 2rem;">Overview</h2>
+            <div class="narrow">
+                <h2 class="center mb-2">Overview</h2>
                 <p>Zooniverse is the largest platform for people-powered research. Millions of volunteers contribute to real projects in fields like astronomy and ecology.</p>
                 <p>Over more than a decade, the product grew organically. Different teams built pages and features over time. Most UI decisions happened in code, without a shared design foundation. The result was significant design debt across the platform.</p>
                 <p>When the engineering team began planning a front-end migration, we treated it as a reset. I used the marketing landing page and the logged-in homepage as starting points for a new UI framework.</p>
@@ -85,42 +85,36 @@
             </div>
         </section>
 
-        <div class="featured-image" style="max-width: 1000px; margin: 0 auto;">
-                <img src="Images/Design%20System%20Visual%20Break.png?raw=true" class="featured-image">
+        <div class="wide">
+            <img alt="" src="Images/Design%20System%20Visual%20Break.webp" class="featured-image" width="2000" height="400" loading="lazy" decoding="async">
+        </div>
 
+        <div class="wide">
         <!-- The Problem -->
-        <section class="section-colored">
+        <section class="section-colored pt-xl">
             <h2>The Problem: Design Debt and Legacy Architecture</h2>
-            <div style="max-width: 800px; margin: 0 auto;">
-                <p style="margin-bottom: 1.5rem;">The UI reflected years of incremental work:</p>
-                <ul style="margin-left: 1.5rem; color: var(--color-text-light); margin-bottom: 1.5rem;">
+            <div class="narrow">
+                <p class="mb-15">The UI reflected years of incremental work:</p>
+                <ul class="mb-15">
                     <li>Developers built pages independently, often without design input</li>
                     <li>Similar components existed in multiple variations</li>
                     <li>Typography, spacing, and color usage changed from page to page</li>
                     <li>New features required solving the same design problems again</li>
                 </ul>
                 <p><em>The previous front-end architecture made reuse difficult and consistency was hard to maintain.</em></p>
-                <figure style="margin: 0; text-align: center;">
-                    <img src="Images/Old%20Page%20Designs.png?raw=true" 
-                    alt="Old Page Designs" 
-                    class="featured-image" 
-                    style="border-radius: 8px;">
-                <figcaption style="margin-top: 0.5rem; color: var(--color-text-light); font-size: 0.9rem;">
-                    Previous implementation
-                    </figcaption>    
+                <figure>
+                    <img src="Images/Old%20Page%20Designs.webp" alt="Old Page Designs" class="featured-image rounded" width="1600" height="900" loading="lazy" decoding="async">
+                    <figcaption>Previous implementation</figcaption>
                 </figure>
-                    <div class="featured-image" style="max-width: 1000px; margin: 0 auto;">
-                
             </div>
-            
         </section>
 
         <!-- Reframing the Goal -->
         <section class="section-white">
-            <div style="max-width: 800px; margin: 0 auto;">
+            <div class="narrow">
                 <h2>Reframing the Goal</h2>
                 <p>While redesigning the homepages, I stepped back and asked broader questions:</p>
-                <ul style="margin-left: 1.5rem; color: var(--color-text-light); margin-bottom: 1.5rem;">
+                <ul class="mb-15">
                     <li>What foundational elements are missing?</li>
                     <li>How can one decision scale across dozens of pages?</li>
                     <li>How should design align with the new front-end architecture?</li>
@@ -129,31 +123,29 @@
             </div>
         </section>
 
-        <figure style="margin: 0; text-align: center;">
-                <img src="Images/Personas.png?raw=true" 
-                alt="Personas" 
-                class="lightbox-trigger" 
-                style="width: 100%; height: auto; border-radius: 8px;">
-                <figcaption style="margin-bottom: 1rem; color: var(--color-text-light); font-size: 0.9rem;">User personas were created before any work started</figcaption>    
+        <div class="wide">
+            <figure>
+                <img src="Images/Personas.webp" alt="Personas" class="lightbox-trigger img-fluid rounded" width="2000" height="1125" loading="lazy" decoding="async">
+                <figcaption class="cap-flush">User personas were created before any work started</figcaption>
             </figure>
+        </div>
 
         <!-- Establishing the Foundations -->
         <section class="section-white">
             <h2>Establishing the Foundations</h2>
-            <div class="image-centered" style="max-width: 700px; margin: 0 auto; padding-bottom: var(--space-xl);"></div>
-                <img src="Images/Design%20System.png?raw=true" 
-                class="featured-image lightbox-trigger">
-                </div>
-            <div class="featured-item" style="max-width: 1000px; margin: 0 auto;">
-                <img src="Images/Long%20Landing%20Page.png?raw=true" 
-                alt="Zooniverse Landing Page" 
-                class="featured-image lightbox-trigger" 
-                style="border-radius: 8px;">
-                <div class="featured-content"> 
+            <div class="wide pt-xl">
+                <img alt="Zooniverse design system components: subject cards, buttons, tags, stat banner, project cards and toolbar" src="Images/Design%20System.webp" class="featured-image lightbox-trigger" width="1002" height="1125" loading="lazy" decoding="async">
+            </div>
+        </section>
+        </div>
+
+        <div class="featured-item reverse wide">
+                <img src="Images/Long%20Landing%20Page.webp" alt="Zooniverse Landing Page" class="featured-image lightbox-trigger rounded" width="1280" height="1920" loading="lazy" decoding="async">
+                <div class="featured-content">
                     <p>We started with the public landing page.</p>
                     <p><strong>Visual Language</strong></p>
                     <p>I audited existing pages to see where patterns aligned and where they broke down. From there, we defined:</p>
-                    <ul style="margin-left: 1.5rem; color: var(--color-text-light); margin-bottom: 1rem;">
+                    <ul class="mb-1">
                         <li>Buttons and calls to action, which had varied in size, color, and behavior</li>
                         <li>Core layout and spacing rules to create clear hierarchy</li>
                         <li>A more disciplined use of established brand colors</li>
@@ -163,29 +155,20 @@
                     <p>Accessibility issues had accumulated over time. Instead of fixing contrast or focus states case by case, we built accessibility into the system from the start. Every component met these standards by default.</p>
                 </div>
             </div>
-        </section>
-
-        <img src=""
-            class="featured-image lightbox-trigger" 
-                 style="border-radius: 8px; max-width: 800px; width: 100%; margin: 0 auto;">
 
         <!-- Driving Adoption Through the Logged-In Homepage -->
         <section class="section-white">
             <h2>Driving Adoption Through the Logged-In Homepage</h2>
-            <div class="featured-image" style="max-width: 1000px; margin: 0 auto;">
-                <img src="Images/Design%20System%202.png" 
-                class="featured-image lightbox-trigger"
-                style="padding-bottom: var(--space-xl)">
-            <div class="featured-item" style="max-width: 1000px; margin: 0 auto;">
-                <img src="Images/Long%20Homepage.png?raw=true" 
-                alt="Zooniverse Homepage" 
-                class="featured-image lightbox-trigger" 
-                style="border-radius: 8px;">
-                <div class="featured-content"> 
+            <div class="wide">
+                <img alt="Design system components in use on the logged-in homepage: feedback modals, profile card, groups and group settings" src="Images/Design%20System%202.webp" class="featured-image lightbox-trigger pb-xl" width="2010" height="1125" loading="lazy" decoding="async">
+            </div>
+            <div class="featured-item reverse wide">
+                <img src="Images/Long%20Homepage.webp" alt="Zooniverse Homepage" class="featured-image lightbox-trigger rounded" width="1280" height="1920" loading="lazy" decoding="async">
+                <div class="featured-content">
                     <p>The logged-in homepage was the first internal surface to adopt the new system.</p>
                     <p>Unlike the marketing page, it needed to support frequent use, personalization, and clear paths to contribution. It used a wide range of shared components and set a new baseline for how the product should look and feel.</p>
                     <p>Documentation evolved alongside it and focused on:</p>
-                    <ul style="margin-left: 1.5rem; color: var(--color-text-light); margin-bottom: 1rem;">
+                    <ul class="mb-1">
                         <li>Usage guidance based on real production examples</li>
                         <li>Shared patterns built for reuse</li>
                         <li>A common vocabulary between design and engineering</li>
@@ -195,117 +178,87 @@
             </div>
         </section>
 
-       <section class="section-white">
-    <h2>Scaling Across Project Pages</h2>
-    <div style="width: 100%; max-width: 800px; margin: 0 auto; padding: 0 var(--space-md);">
-        <!-- Text and List Row -->
-        <div class="featured-content" style="margin-bottom: var(--space-md);">
-            <div>
-                <p>Project pages are where teams host their research project. Teams upload user-generated content in different formats and levels of quality, so the system had to handle variation across projects without breaking.</p>
+        <!-- Scaling Across Project Pages -->
+        <section class="section-white">
+            <h2>Scaling Across Project Pages</h2>
+            <div class="narrow px-md">
+                <div class="featured-content mb-2">
+                    <p>Project pages are where teams host their research project. Teams upload user-generated content in different formats and levels of quality, so the system had to handle variation across projects without breaking.</p>
+                    <p class="mb-1">Using system components, we focused on:</p>
+                    <ul>
+                        <li>Modern, familiar interaction patterns across projects</li>
+                        <li>Clear paths to participation</li>
+                        <li>Flexible layouts for user-generated content</li>
+                    </ul>
+                </div>
             </div>
-            <div>
-                <p style="margin-bottom: 1rem;">Using system components, we focused on:</p>
-                <ul style="margin-left: 1.5rem; color: var(--color-text-light);">
-                    <li>Modern, familiar interaction patterns across projects</li>
-                    <li>Clear paths to participation</li>
-                    <li>Flexible layouts for user-generated content</li>
-                </ul>
+            <div class="wide">
+                <figure class="mb-2">
+                    <img src="Images/Project%20Homepage%20Old.webp" alt="Project Page Before" class="lightbox-trigger img-fluid rounded" width="2000" height="1125" loading="lazy" decoding="async">
+                    <figcaption class="cap-tight">Before</figcaption>
+                </figure>
+                <figure>
+                    <img src="Images/Project%20Hompage%20New.webp" alt="Project Page After" class="lightbox-trigger img-fluid rounded" width="2000" height="1125" loading="lazy" decoding="async">
+                    <figcaption class="cap-tight">After</figcaption>
+                </figure>
             </div>
-        </div>
-    </div>
-
-    <!-- Before and After Images -->
-    <div style="width: 100%; max-width: 1000px; margin: 0 auto; box-sizing: border-box;">
-        <figure style="margin: 0 0 var(--space-md) 0; text-align: center;">
-            <img src="Images/Project%20Homepage%20Old.png" 
-            alt="Project Page Before" 
-            class="lightbox-trigger" 
-            style="width: 100%; border-radius: 8px;">
-            <figcaption style="margin-top: 0.25rem; margin-bottom: 1rem; color: var(--color-text-light); font-size: 0.9rem;">Before</figcaption>    
-        </figure>
-        <figure style="margin: 0; text-align: center;">
-            <img src="Images/Project%20Hompage%20New.png?raw=true" 
-            alt="Project Page After" 
-            class="lightbox-trigger" 
-            style="width: 100%; height: auto; border-radius: 8px;">
-            <figcaption style="margin-top: 0.25rem; margin-bottom: 1rem; color: var(--color-text-light); font-size: 0.9rem;">After</figcaption>
-        </figure>
-    </div>
-</section>
+        </section>
 
         <!-- Impact -->
         <section class="section-colored">
             <h2>Impact</h2>
-            <div style="max-width: 800px; margin: 0 auto;">
-                    <ul style="margin-left: 1.5rem; color: var(--color-text-light);">
-                        <li>Reduced design and technical debt</li>
-                        <li>Clear, reusable patterns</li>
-                        <li>Faster iteration through Storybook integration</li>
-                        <li>Improved accessibility, usability, and SEO</li>
-                        <li>A more consistent, modern experience</li>
-                    </ul>
-                    <p style="margin-top: 2rem;">These three pages became reference implementations. The public landing page clarified the mission for new visitors. The logged-in homepage improved orientation for returning users. The project page showed the system could scale across diverse scientific content.</p>
-                </div>
-                <div class="featured-image" style="max-width: 1000px; margin: 0 auto;">
-                <img src="Images/New%20Page%20Designs.png?raw=true" 
-                alt="New Page Designs" 
-                class="featured-image lightbox-trigger" 
-                style="border-radius: 8px;">
+            <div class="narrow">
+                <ul>
+                    <li>Reduced design and technical debt</li>
+                    <li>Clear, reusable patterns</li>
+                    <li>Faster iteration through Storybook integration</li>
+                    <li>Improved accessibility, usability, and SEO</li>
+                    <li>A more consistent, modern experience</li>
+                </ul>
+                <p class="mt-2">These three pages became reference implementations. The public landing page clarified the mission for new visitors. The logged-in homepage improved orientation for returning users. The project page showed the system could scale across diverse scientific content.</p>
+            </div>
+            <div class="wide">
+                <img src="Images/New%20Page%20Designs.webp" alt="New Page Designs" class="featured-image lightbox-trigger rounded" width="2000" height="1125" loading="lazy" decoding="async">
             </div>
         </section>
 
         <!-- Reflection -->
         <section class="section-white">
-            <div style="max-width: 800px; margin: 0 auto;">
+            <div class="narrow">
                 <h2>Reflection</h2>
                 <p>For a long-running platform like Zooniverse, consistency was not about visual polish. It was about making future changes easier.</p>
-                <p style="margin-top: 1.5rem;">The new architecture created a chance to address years of accumulated debt. The design system ensured that reset could scale.</p>
-                <p style="margin-top: 1.5rem;">This work reinforced that the most durable design decisions happen at the systems level. The right foundations make every future screen easier to build well.</p>
-                <p style="margin-top: 1.5rem;"><strong>By investing in that foundation, we created infrastructure that will support the platform for years.</strong></p>
+                <p>The new architecture created a chance to address years of accumulated debt. The design system ensured that reset could scale.</p>
+                <p>This work reinforced that the most durable design decisions happen at the systems level. The right foundations make every future screen easier to build well.</p>
+                <p><strong>By investing in that foundation, we created infrastructure that will support the platform for years.</strong></p>
             </div>
         </section>
 
         <!-- Lessons Learned -->
         <section class="section-colored">
-            <div style="max-width: 800px; margin: 0 auto;">
+            <div class="narrow">
                 <h2>Lessons Learned</h2>
-                <ul style="margin-left: 1.5rem; color: var(--color-text-light);">
+                <ul>
                     <li><strong>Cross-functional alignment early matters:</strong> This project touched infrastructure, content, and marketing. Close collaboration ensured design decisions were technically feasible, on-brand, and rooted in real user needs.</li>
                     <li><strong>Clarity before inspiration:</strong> While storytelling motivates, users must first understand what Zooniverse is before they can feel inspired by it.</li>
                     <li><strong>Systems thinking scales better than pixel-pushing:</strong> The highest-leverage design work often happens at the component and pattern level, not in individual layouts.</li>
                     <li><strong>Documentation is design work:</strong> A system only succeeds when teams understand not just how to use it, but why it exists.</li>
                 </ul>
-                <p style="margin-top: 2rem; text-align: center;"><em>This project reinforced that designing for sustainability means building systems that make the right thing the easy thing.</em></p>
+                <p class="mt-2 center"><em>This project reinforced that designing for sustainability means building systems that make the right thing the easy thing.</em></p>
             </div>
         </section>
     </main>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2025 Sean Miller. All rights reserved.</p>
+        <p>&copy; 2026 Sean Miller. All rights reserved.</p>
     </footer>
 
-    <!-- Lightbox Overlay (add once per page) -->
-<div id="lightbox">
-    <img id="lightbox-img" src="" alt="">
-    <button id="lightbox-close">×</button>
-</div>
+    <!-- Lightbox -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+        <img id="lightbox-img" src="data:," alt="">
+        <button id="lightbox-close" type="button" aria-label="Close enlarged image">×</button>
+    </div>
 
     <script src="lightbox.js"></script>
-
-    <script>
-        // Smooth scrolling for nav links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-            
-        });
-        
-    </script>
 </body>
 </html>

@@ -3,61 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Primary Meta Tags -->
-    <title>Stats and Impact Dashboard - Sean Miller UX Case Study - </title>
-    <link rel="icon" type="image/x-icon" href="Logos/SeanMiller.ico">
-    <meta name="title" content="Stats and Impact Dashboard - Sean Miller UX Case Study">
+    <title>Stats and Impact Dashboard - Sean Miller UX Case Study</title>
     <meta name="description" content="Designing a unified stats dashboard for Zooniverse that transformed fragmented data into trusted insights, reducing support tickets and motivating volunteers.">
-    <meta name="keywords" content="Stats Dashboard Design, UX Design, Data Visualization, Volunteer Engagement, Impact Metrics, Citizen Science, Certificate Generation, Progress Tracking, User Motivation, Platform Trust, Educational Tools, Group Analytics, Zooniverse">
     <meta name="author" content="Sean Miller">
-    <!-- Google Fonts -->
+    <link rel="canonical" href="https://sean-miller26.github.io/case_study_2.html">
+    <link rel="icon" href="favicon.ico" sizes="any">
+
+    <!-- Link previews (LinkedIn, Slack, email, etc.) -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Sean Miller — Product Design">
+    <meta property="og:title" content="Stats and Impact Dashboard - Sean Miller UX Case Study">
+    <meta property="og:description" content="Designing a unified stats dashboard for Zooniverse that transformed fragmented data into trusted insights, reducing support tickets and motivating volunteers.">
+    <meta property="og:url" content="https://sean-miller26.github.io/case_study_2.html">
+    <meta property="og:image" content="https://sean-miller26.github.io/Images/og/stats-dashboard.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Your Stylesheet -->
     <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
-   <!-- Header -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- Header -->
     <header>
         <nav>
-            <div class="logo">
-                <a href="index.html">
-                <img src=Logos/SM_Logo_Navy.png
-                alt="Sean Miller"> 
-                <class="logo"></a></class>
-            </div>
+            <a class="logo" href="index.html"><img src="Logos/SM_Logo_Navy.png" alt="Sean Miller — home" width="45" height="20"></a>
             <ul class="nav-links">
-                <li><a href="index.html#recent%20work">Recent Work</a></li>
+                <li><a href="index.html#work">Recent Work</a></li>
                 <li><a href="index.html#about">About</a></li>
                 <li><a href="index.html#experience">Experience</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main id="main">
         <!-- Hero Section -->
         <section class="case-study-hero">
             <div class="case-study-hero-content">
                 <div class="case-study-hero-image">
-                    <img src="Images/Stats%20mockup.png" 
-                    alt="Stats and Impact Dashboard">
+                    <img src="Images/Stats%20mockup.webp" 
+                    alt="Stats and Impact Dashboard" width="1200" height="800">
                 </div>
                 <div class="case-study-hero-text">
                     <div class="card-sponsors">
                         <img src="Logos/zooniverse-word-teal.png" 
                         alt="Zooniverse" 
-                        class="card-sponsor-logo" 
-                        style="height: 16px;">
+                        class="card-sponsor-logo" width="420" height="48">
                         <div class="card-sponsor-separator"></div>
                         <img src="Logos/NASA-Logo-1975-1992.png" 
                         alt="NASA" 
-                        class="card-sponsor-logo" 
-                        style="height: 16px;">
+                        class="card-sponsor-logo" width="170" height="50">
                     </div>
                     
-                    <h1 style="font-size: 2rem; margin-bottom: 2rem; text-align: left;">Stats & Impact Dashboard</h1>
+                    <h1>Stats & Impact Dashboard</h1>
                     
                     <div class="case-study-meta">
                         <div class="meta-row">
@@ -83,16 +84,16 @@
 
         <!-- The Challenge -->
         <section class="section-colored">
-            <div style="max-width: 800px; margin: 0 auto;">
+            <div class="narrow">
                 <h2>The Challenge</h2>
-                <p style="text-align: center; font-size: 1.25rem; font-weight: 500;">How might we make volunteer impact visible, trustworthy, and motivating, while also reducing complexity for users and support load for the team?</p>
-                <p style="margin-top: 1.5rem; text-align: center;">Casual contributors, or dabblers as we called them, slowly stopped participating. The stats we could supply were scattered across the site. Educators emailed us again and again for reports we manually had to hand over. Power users even kept their own spreadsheets because they did not trust what the platform showed.</p>
+                <p class="lead-q">How might we make volunteer impact visible, trustworthy, and motivating, while also reducing complexity for users and support load for the team?</p>
+                <p class="mt-15 center">Casual contributors, or dabblers as we called them, slowly stopped participating. The stats we could supply were scattered across the site. Educators emailed us again and again for reports we manually had to hand over. Power users even kept their own spreadsheets because they did not trust what the platform showed.</p>
             </div>
         </section>
 
         <!-- Meaningful -->
         <section class="section-colored">
-            <div style="max-width: 800px; margin: 0 auto;">
+            <div class="narrow">
                 <h2>Making Contributions Feel Meaningful</h2>
                 <p>Participants came to the platform because they cared. They showed up, classified data, and helped real research move forward. But when they tried to understand how much they had helped, or whether their work mattered at all, the experience fell flat.</p>
                 <p>For a platform built on collective effort, impact was hard to see.</p>
@@ -103,109 +104,104 @@
         <!-- What Was Broken -->
         <section class="section-white">
     <h2>What Was Broken</h2>
-    <div class="grid grid-3" style="max-width: 1000px; margin: 0 auto;">
-        <div style="padding: 2rem; background: white; border-radius: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-            <h4 style="color: var(--color-text); font-size: 1.25rem; margin-bottom: 1rem;">Stats Were Siloed</h4>
-            <p style="color: var(--color-text-light); margin: 0;">Numbers lived in different places and were calculated in different ways. Viewing your stats was clunky. Comparing them was harder.</p>
+    <div class="grid grid-3 wide">
+        <div class="problem-card solid">
+            <h4>Stats Were Siloed</h4>
+            <p>Numbers lived in different places and were calculated in different ways. Viewing your stats was clunky. Comparing them was harder.</p>
         </div>
-        <div style="padding: 2rem; background: white; border-radius: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-            <h4 style="color: var(--color-text); font-size: 1.25rem; margin-bottom: 1rem;">Motivation Leveled Off</h4>
-            <p style="color: var(--color-text-light); margin: 0;">There were no clear markers of progress. For many people, volunteering felt endless and thankless, especially at the beginning.</p>
+        <div class="problem-card solid">
+            <h4>Motivation Leveled Off</h4>
+            <p>There were no clear markers of progress. For many people, volunteering felt endless and thankless, especially at the beginning.</p>
         </div>
-        <div style="padding: 2rem; background: white; border-radius: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
-            <h4 style="color: var(--color-text); font-size: 1.25rem; margin-bottom: 1rem;">Autonomy Was Missing</h4>
-            <p style="color: var(--color-text-light); margin: 0;">Educators and corporate partners had to request certificates and stats by hand. This slowed them down and created bottlenecks for our team.</p>
+        <div class="problem-card solid">
+            <h4>Autonomy Was Missing</h4>
+            <p>Educators and corporate partners had to request certificates and stats by hand. This slowed them down and created bottlenecks for our team.</p>
         </div>
     </div>
-    <div class="featured-image" style="margin-top: 3rem;">
-        <figure style="margin: 0; text-align: center;">
-            <img src="Images/Stats%20Old%20Page%20Designs.png" 
+    <div class="featured-image mt-3">
+        <figure>
+            <img src="Images/Stats%20Old%20Page%20Designs.webp" 
                  alt="The old stats system" 
-                 class="featured-image" 
-                 style="border-radius: 8px; max-width: 1000px; width: 100%; margin: 0 auto;">
-            <figcaption style="margin-top: 0.5rem; color: var(--color-text-light); font-size: 0.9rem;">
+                 class="featured-image break-img" width="2000" height="1125" loading="lazy" decoding="async">
+            <figcaption>
                 The Old Stats System
             </figcaption>    
         </figure>
     </div>
 </section>
-        </div>
-        </section>
 
         <!-- Design Principles -->
         <section class="section-colored">
             <h2>Design Principles</h2>
-            <div style="max-width: 1000px; margin: 0 auto; margin-bottom: 3rem;">
-                <p style="text-align: center;">To stay aligned across teams and features, we grounded the work in four principles:</p>
+            <div class="wide mb-3">
+                <p class="center">To stay aligned across teams and features, we grounded the work in four principles:</p>
             </div>
-            <div class="grid grid-4" style="max-width: 1000px; margin: 0 auto; margin-bottom: 2rem;">
-                <div style="padding: 2rem; background: rgba(255,255,255,0.8); border-radius: 12px; text-align: center;">
-                    <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Modular</div>
-                    <p style="margin: 0; font-size: 0.95rem;">Components flexible enough to work across profiles, groups, and classrooms.</p>
+            <div class="grid grid-4 wide mb-2">
+                <div class="principle">
+                    <div class="principle-title">Modular</div>
+                    <p>Components flexible enough to work across profiles, groups, and classrooms.</p>
                 </div>
-                <div style="padding: 2rem; background: rgba(255,255,255,0.8); border-radius: 12px; text-align: center;">
-                    <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Streamlined</div>
-                    <p style="margin: 0; font-size: 0.95rem;">Information presented clearly, without overload.</p>
+                <div class="principle">
+                    <div class="principle-title">Streamlined</div>
+                    <p>Information presented clearly, without overload.</p>
                 </div>
-                <div style="padding: 2rem; background: rgba(255,255,255,0.8); border-radius: 12px; text-align: center;">
-                    <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Trusted</div>
-                    <p style="margin: 0; font-size: 0.95rem;">Stats accurate, transparent, and consistent everywhere.</p>
+                <div class="principle">
+                    <div class="principle-title">Trusted</div>
+                    <p>Stats accurate, transparent, and consistent everywhere.</p>
                 </div>
-                <div style="padding: 2rem; background: rgba(255,255,255,0.8); border-radius: 12px; text-align: center;">
-                    <div style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">Autonomous</div>
-                    <p style="margin: 0; font-size: 0.95rem;">Users able to access, generate, and share their own stats without staff involvement.</p>
+                <div class="principle">
+                    <div class="principle-title">Autonomous</div>
+                    <p>Users able to access, generate, and share their own stats without staff involvement.</p>
                 </div>
             </div>
-            <div style="max-width: 800px; margin: 0 auto;">
-                <p style="text-align: center; font-style: italic;">These principles shaped every decision.</p>
+            <div class="narrow">
+                <p class="center italic">These principles shaped every decision.</p>
                 <p>We also set a clear boundary. We would not gamify the system. Zooniverse supports real research. Careful, thoughtful classifications matter more than speed or volume. Points, ranks, or badges would push the wrong behavior.</p>
                 <p><strong>Instead, we focused on visibility. Participants needed to understand the value of their work without turning science into a competition.</strong></p>
             </div>
         </section>
-        <img src="Images/Stats%20Visual%20Break.png?raw=true"
-            class="featured-image" 
-            style="border-radius: 8px; max-width: 1000px; width: 100%; margin: 0 auto;">
+        <img alt="" src="Images/Stats%20Visual%20Break.webp"
+            class="featured-image break-img" width="2000" height="400" loading="lazy" decoding="async">
 
         <!-- Research -->
 <section class="section-white">
     <h2>Research: Listening Before Designing</h2>
-    <div style="max-width: 1000px; margin: 0 auto;">
+    <div class="wide">
         <!-- Full-width intro -->
         <p class="full-width-text">I spoke with educators, experienced contributors, and first-time participants to understand where motivation held and where it faded.</p>
         
         <!-- Grid layout for image and list -->
         <div class="featured-item">
-            <img src="Images/Brainstorming.png?raw=true" 
+            <img src="Images/Brainstorming.webp" 
             alt="Brainstorming Session" 
-            class="featured-image">
+            class="featured-image" width="1000" height="606" loading="lazy" decoding="async">
             <div class="featured-content">
                 <p>I heard:</p>
-                <ul style="margin-left: 1.5rem; color: var(--color-text-light); font-style: italic;">
+                <ul class="italic">
                     <li>"I know I am helping, but I do not know how much."</li>
                     <li>"I need something concrete to show my students."</li>
                     <li>"I stopped checking stats because they did not make sense."</li>
                 </ul>
-                <p style="margin-top: 1rem;">At the same time, I reviewed stats systems on other platforms and audited our existing React components. I looked for patterns that reduced mental effort while still feeling meaningful.</p>
+                <p class="mt-1">At the same time, I reviewed stats systems on other platforms and audited our existing React components. I looked for patterns that reduced mental effort while still feeling meaningful.</p>
             </div>
         </div>
         
         <!-- Full-width key insights -->
         <div class="full-width-text">
-            <h4 style="margin-top: 1.5rem; margin-bottom: 1rem;">Key Insights</h4>
-            <ul style="margin-left: 1.5rem; color: var(--color-text-light);">
+            <h4 class="mt-15 mb-1">Key Insights</h4>
+            <ul>
                 <li><strong>Autonomy supports retention:</strong> Participants wanted instant access to stats and volunteer certificates without waiting for approval.</li>
                 <li><strong>Shared visibility builds engagement:</strong> Group and classroom stats encouraged pride and friendly comparison.</li>
             </ul>
-            <p style="margin-top: 1rem;">Stats were not just numbers. They carried emotional weight.</p>
+            <p class="mt-1">Stats were not just numbers. They carried emotional weight.</p>
         </div>
     </div>
 
-    <figure style="margin: 0; text-align: center;">
-    <img src="Images/Stats%20Certificate.png?raw=true" 
+    <figure>
+    <img src="Images/Stats%20Certificate.webp" 
     alt="Volunteer Certificate"
-    class="featured-image; lightbox-trigger" 
-    style="border-radius: 8px; max-width: 1000px; width: 100%; margin: 0 auto;">
-         <figcaption style="margin-top: 0.5rem; color: var(--color-text-light); font-size: 0.9rem;">
+    class="featured-image lightbox-trigger break-img" width="2000" height="1125" loading="lazy" decoding="async">
+         <figcaption>
         A generated volunteer certificate
         </figcaption>    
     </figure>
@@ -214,87 +210,82 @@
         <!-- The Solution -->
         <section class="section-colored">
             <h2>The Solution: Turning Data Into a Story</h2>
-            <div style="max-width: 800px; margin: 0 auto;">
-                <p style="text-align: center; margin-bottom: 2rem;">We designed a unified <strong>Stats and Impact Dashboard</strong> that treated volunteering as an ongoing effort, not a single action.</p>
+            <div class="narrow">
+                <p class="center mb-2">We designed a unified <strong>Stats and Impact Dashboard</strong> that treated volunteering as an ongoing effort, not a single action.</p>
                 
-                <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 1rem;">A Single Source of Truth</h3>
+                <h3 class="subhead">A Single Source of Truth</h3>
                 <p>All stats lived in one place. Calculations were consistent and clearly explained. This rebuilt trust with skeptical users.</p>
                 
-                <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 1rem;">Clear Connections and Trends</h3>
+                <h3 class="subhead">Clear Connections and Trends</h3>
                 <p>Participants could see how their totals broke down by project. They could compare their activity with others in a group. They could discover which projects their peers were spending time on.</p>
                 
-                <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 1rem;">Built-In Validation</h3>
+                <h3 class="subhead">Built-In Validation</h3>
                 <p>I proposed volunteer certification directly within the stats page. Certificates could be generated instantly, without contacting support. They felt official and tangible.</p>
                 
-                <h3 style="font-size: 1.25rem; margin-top: 2rem; margin-bottom: 1rem;">Impact at Every Level</h3>
-                <ul style="margin-left: 1.5rem; color: var(--color-text-light);">
+                <h3 class="subhead">Impact at Every Level</h3>
+                <ul>
                     <li>Individuals tracked their own progress.</li>
                     <li>Educators saw classroom activity in one view.</li>
                     <li>Organizations measured collective contribution.</li>
                 </ul>
-                <p style="margin-top: 1rem;">Each view respected permission levels. Educators could see classroom-wide data, organization leads could see group aggregates, and individual participants saw only their own stats. Role-based views kept the system flexible without exposing unnecessary data.</p>
+                <p class="mt-1">Each view respected permission levels. Educators could see classroom-wide data, organization leads could see group aggregates, and individual participants saw only their own stats. Role-based views kept the system flexible without exposing unnecessary data.</p>
             </div>
         </section>
 
         <img src="Videos/StatsandVolCertframed.webp" 
     alt="The Final Solution"
-    class="featured-image; lightbox-trigger" 
-    style="border-radius: 8px; max-width: 1000px; width: 100%; margin: 0 auto;">
+    class="featured-image lightbox-trigger break-img" width="800" height="510" loading="lazy" decoding="async">
 
         <!-- Testing -->
         <section class="section-white">
             <h2>Testing: From Reactive to Intentional</h2>
-            <div class="featured-item" style="max-width: 1000px; margin: 0 auto;">
+            <div class="featured-item wide">
                 <div class="featured-content">
                     <p>Before this work, testing was mostly reactive. We addressed issues when something broke.</p>
                     <p>I introduced a structured beta testing process. We built a list of both power users and new participants. We tested early and often. We checked usability, validated calculations across edge cases, and confirmed certificate generation worked from start to finish.</p>
-                    <p style="margin-top: 1rem;"><em>This gave the team confidence in both the interface and the data behind it.</em></p>
+                    <p class="mt-1"><em>This gave the team confidence in both the interface and the data behind it.</em></p>
                 </div>
-                <img src="Images/Stats%20Annotated.png" alt="Dashboard Annotations" class="lightbox-trigger" style="width: 100%; height: auto; border-radius: 8px;">
+                <img src="Images/Stats%20Annotated.webp" alt="Dashboard Annotations" class="lightbox-trigger img-fluid rounded" width="2000" height="1125" loading="lazy" decoding="async">
             </div>
         </section>
 
         <!-- Launch & Impact -->
         <section class="section-colored">
             <h2>Launch & Impact</h2>
-           <div class="stack-mobile" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
-            <figure style="margin: 0; text-align: center;">
-                <img src="Images/Dashboard%20Hero.png" 
-                alt="Dashboard" class="lightbox-trigger" 
-                style="width: 100%; height: auto; border-radius: 8px;">
-                <figcaption style="margin-top: 0.5rem; color: var(--color-text-light); font-size: 0.9rem;">Individual Dashboard</figcaption>    
+           <div class="stack-mobile two-up">
+            <figure>
+                <img src="Images/Dashboard%20Hero.webp" 
+                alt="Dashboard" class="lightbox-trigger img-fluid rounded" width="2000" height="1125" loading="lazy" decoding="async">
+                <figcaption>Individual Dashboard</figcaption>    
             </figure>
-            <figure style="margin: 0; text-align: center;">
-                <img src="Images/Stats%20Group.png" 
-                alt="Group" class="lightbox-trigger" 
-                style="width: 100%; height: auto; border-radius: 8px;">
-                <figcaption style="margin-top: 0.5rem; color: var(--color-text-light); font-size: 0.9rem;">Group Dashboard</figcaption>
+            <figure>
+                <img src="Images/Stats%20Group.webp" 
+                alt="Group" class="lightbox-trigger img-fluid rounded" width="2000" height="1125" loading="lazy" decoding="async">
+                <figcaption>Group Dashboard</figcaption>
             </figure>
             </div>
-                <div class="full-width-text" style="max-width: 800px; margin: 0 auto; margin-top: 4rem;">
+                <div class="full-width-text narrow mt-4">
                     <p>When the new stats page, certificate generator, and group dashboards launched, the response was clear.</p>
                     <p><strong>Blog posts received over 12,000 views. Thousands of groups were created in the first month.</strong></p>
                     <p>Participants began bookmarking their dashboards. No one asked them to. They chose to return.</p>
-                    <h4 style="margin-top: 1.5rem;">Measurable Results</h4>
-                    <ul style="margin-left: 1.5rem; color: var(--color-text-light);">
+                    <h4 class="mt-15">Measurable Results</h4>
+                    <ul>
                         <li>Certification-related support tickets dropped.</li>
                         <li>Group creation increased as educators and organizations tracked shared progress.</li>
                         <li>Group classifications quickly reached the millions, showing that visible impact and light competition kept people engaged longer.</li>
                     </ul>
                 </div>
-            </div>
         </section>
 
-        <img src="Images/Stats%20manage%20group.png" 
+        <img src="Images/Stats%20manage%20group.webp" 
         alt="Managing a Stats Group"
-        class="featured-image lightbox-trigger" 
-        style="border-radius: 8px; max-width: 800px; width: 100%; margin: 0 auto;">
+        class="featured-image lightbox-trigger break-img mw-800" width="1810" height="900" loading="lazy" decoding="async">
 
 
         <!-- The Outcome -->
         <section class="section-white">
             <h2>The Outcome</h2>
-            <div class="featured-item" style="max-width: 1000px; margin: 0 auto;">
+            <div class="featured-item wide">
                 <div class="featured-content">
                     <p>The new stats system displayed data, but it also changed perception.</p>
                     <p><strong>Participants felt ownership over their numbers. Progress was easier to see. Contribution felt real.</strong></p>
@@ -302,51 +293,36 @@
                     <p>Classrooms and organizations began marking shared milestones together. Participation turned into recognition.</p>
                     <p><em>The system strengthened trust, supported community, and made volunteering feel concrete.</em></p>
                 </div>
-                <img src="Videos/GenerateCertificateframed.webp?raw=true" alt="Our new stats pages" class="featured-image">
+                <img src="Videos/GenerateCertificateframed.webp" alt="Our new stats pages" class="featured-image" width="800" height="510" loading="lazy" decoding="async">
             </div>
         </section>
 
         <!-- Lessons Learned -->
         <section class="section-colored">
             <h2>Lessons Learned</h2>
-            <div style="max-width: 800px; margin: 0 auto;">
-                <ul style="margin-left: 1.5rem; color: var(--color-text-light);">
+            <div class="narrow">
+                <ul>
                     <li><strong>Align early across teams:</strong> Infrastructure, content, and marketing all shaped this work. Early collaboration prevented rework later.</li>
                     <li><strong>Clarity comes first:</strong> People need to understand what they are seeing before they can feel inspired by it.</li>
                     <li><strong>Proactive design scales:</strong> When users can complete tasks on their own, teams spend less time unblocking them.</li>
                 </ul>
-                <p style="margin-top: 2rem; text-align: center;"><em>This project changed how we communicate value across the platform. It reinforced the need to design for both first-time visitors and long-term contributors.</em></p>
-                <p style="text-align: center; font-weight: 500; margin-top: 1.5rem;">Impact does not need to be competitive. It needs to be visible.</p>
+                <p class="mt-2 center"><em>This project changed how we communicate value across the platform. It reinforced the need to design for both first-time visitors and long-term contributors.</em></p>
+                <p class="center medium mt-15">Impact does not need to be competitive. It needs to be visible.</p>
             </div>
         </section>
     </main>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2025 Sean Miller. All rights reserved.</p>
+        <p>&copy; 2026 Sean Miller. All rights reserved.</p>
     </footer>
 
-    <!-- Lightbox Overlay (add once per page) -->
-<div id="lightbox">
-    <img id="lightbox-img" src="" alt="">
-    <button id="lightbox-close">×</button>
-</div>
+    <!-- Lightbox -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+        <img id="lightbox-img" src="data:," alt="">
+        <button id="lightbox-close" type="button" aria-label="Close enlarged image">×</button>
+    </div>
 
     <script src="lightbox.js"></script>
-
-    <script>
-        // Smooth scrolling for nav links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-            
-        });
-        
-    </script>
 </body>
 </html>
