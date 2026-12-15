@@ -36,7 +36,8 @@
   --color-background: #f0f2f5;
   --color-surface: #fff;
   --color-surface-soft: rgba(255, 255, 255, 0.8);
-  --color-header: rgba(255, 255, 255, 0.6);
+  --color-header: rgba(240, 242, 245, 0.82);
+  --color-hairline: rgba(17, 33, 53, 0.08);
   --color-chip: rgba(255, 255, 255, 0.5);
   --color-border: #f0f2f5;
 
@@ -164,17 +165,54 @@ a:hover {
   top: 1rem;
 }
 
+/* Header is fixed, so it can shrink while scrolling without moving the page.
+   The body reserves its full height. */
+:root {
+  --header-h: 66px;
+  --header-h-compact: 40px;
+}
+
+body {
+  padding-top: var(--header-h);
+}
+
 header {
-  padding: var(--space-sm) 0;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
   background: var(--color-header);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   z-index: 1000;
+  transition: height 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Scrolling down: a thin bar with just a small logo */
+header.is-compact {
+  height: var(--header-h-compact);
+  box-shadow: 0 1px 0 var(--color-hairline);
+}
+
+header.is-compact .logo img {
+  height: 14px;
+}
+
+header.is-compact .nav-right {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nav-right {
+  transition: opacity 0.2s ease, visibility 0.2s;
 }
 
 nav {
+  width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--space-md);
@@ -190,6 +228,7 @@ nav {
 
 .logo img {
   filter: var(--logo-filter);
+  transition: height 0.25s ease;
   height: 20px;
   width: auto;
   display: block;
@@ -268,7 +307,7 @@ section {
   justify-content: center;
   padding-left: calc(50vw - 50%);
   padding-right: calc(50vw - 50%);
-  margin-top: calc(-1 * (var(--space-sm) * 2 + 20px));
+  margin-top: calc(-1 * (var(--space-sm) * 2 + 20px)); /* tuck under the header, as before */
   padding-top: var(--space-xl);
   background-image:
     radial-gradient(circle, var(--color-dots) 1px, transparent 1px),
@@ -1054,7 +1093,8 @@ footer p {
   --color-background: #0a1322;
   --color-surface: #13213a;
   --color-surface-soft: rgba(26, 42, 70, 0.8);
-  --color-header: rgba(10, 19, 34, 0.7);
+  --color-header: rgba(10, 19, 34, 0.85);
+  --color-hairline: rgba(219, 230, 246, 0.08);
   --color-chip: rgba(219, 230, 246, 0.07);
   --color-border: #182842;
   --color-sky: rgba(56, 104, 190, 0.35);
@@ -1133,6 +1173,7 @@ body {
 .nav-links a { white-space: nowrap; }
 
 @media (max-width: 480px) {
+  :root { --header-h: 64px; }
   nav { padding: 0 1.25rem; }
   .nav-right { gap: 0.75rem; }
   .nav-links { gap: 0.875rem; }
