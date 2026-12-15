@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>Deeper Engagement Exploration Tool - Sean Miller UX Case Study</title>
     <meta name="description" content="Redesigning Zooniverse Subject pages to support deeper exploration, serendipitous discovery, and meaningful volunteer engagement in citizen science.">
     <meta name="author" content="Sean Miller">
@@ -24,6 +25,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stylesheet.css">
+    <script>
+        // Set the color theme before the page draws: saved choice first, otherwise the device setting
+        (function () {
+            var t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -31,11 +41,17 @@
     <header>
         <nav>
             <a class="logo" href="index.html"><img src="Logos/SM_Logo_Navy.png" alt="Sean Miller — home" width="45" height="20"></a>
-            <ul class="nav-links">
-                <li><a href="index.html#work">Recent Work</a></li>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#experience">Experience</a></li>
-            </ul>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="index.html#work">Recent Work</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#resume">Resume</a></li>
+                </ul>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                </button>
+            </div>
         </nav>
     </header>
 
@@ -87,8 +103,8 @@
                 </div>
                 <div class="summary-col summary-result">
                     <h3><span>The result</span></h3>
-                    <span class="summary-status">From testing, before launch</span>
-                    <p>Testers preferred the new tagging system and said it <strong>lowered the barrier to participating</strong>. Testing also surfaced interaction issues, which I'm now guiding the development team to refactor before the wider launch.</p>
+                    <span class="summary-status">From an ongoing beta</span>
+                    <p>Across about <strong>60 beta responses</strong>, testers preferred the new tagging system and said it <strong>lowered the barrier to participating</strong>. Testing also surfaced interaction issues, which I'm now guiding the development team to refactor before the wider launch.</p>
                 </div>
             </div>
         </section>
@@ -119,11 +135,11 @@
         <section class="section-colored">
             <div class="narrow">
                 <h2>Designing for Serendipity Through Context and Exploration</h2>
-                <p class="mt-2">Participants land on a subject page because something caught their eye. A strange galaxy. An odd signal. A pattern they did not expect.</p>
+                <p class="mt-2">Participants land on a subject page because something caught their eye. Maybe a strange galaxy, an odd signal, or a pattern they didn’t expect.</p>
                 <p>Too often, that curiosity would stop there.</p>
-                <p>The page showed the image and the conversation. Nothing more. No related subjects. No shared tags. No clear path to explore further.</p>
+                <p>The page showed the image and the conversation, but no related subjects, no shared tags, and no clear way to explore further.</p>
                 <p>For a platform built on discovery, the Subject page was not helping people discover much.</p>
-                <p><strong>This case study covers how I redesigned it into a deeper engagement hub. A place that invites people to investigate connections and contribute with more care.</strong></p>
+                <p><strong>This case study covers how I redesigned it into a place that invites people to investigate connections and contribute with more care.</strong></p>
             </div>
         </section>
 
@@ -213,7 +229,7 @@
         <section class="section-colored">
             <h2>The Solution: A Page That Encourages Digging Deeper</h2>
             <div class="narrow">
-                <p class="mb-2">I redesigned the Subject page to feel less like a dead end and more like a crossroads.</p>
+                <p class="mb-2">I redesigned the Subject page so it leads somewhere instead of ending at the image.</p>
                 
                 <ul class="mb-15">
                     <li>Related subjects create natural paths for exploration</li>
@@ -221,7 +237,7 @@
                     <li>Key external tools are integrated directly into the page</li>
                 </ul>
                 
-                <p class="center"><em>The page does not reward speed. It supports careful exploration.</em></p>
+                <p class="center"><em>It’s built for careful exploration rather than speed.</em></p>
             </div>
         </section>
 
@@ -233,7 +249,7 @@
             <h2>Testing: Learning Where Expectations Break</h2>
             <div class="featured-item wide">
                 <div class="featured-content">
-                    <p>Over two months, we tested the redesign with two projects and worked closely with research leads. Every participant had access to a feedback form. We collected qualitative reactions and detailed usability notes.</p>
+                    <p>Over two months, we tested the redesign with two projects and worked closely with research leads. Every participant had access to a feedback form, which has gathered about 60 responses so far, alongside qualitative reactions and detailed usability notes.</p>
                     
                     <h4 class="mt-15">What We Learned</h4>
                     <ul>
@@ -256,7 +272,7 @@
         <section class="section-colored">
             <h2>Launch: What We Will Be Watching</h2>
             <div class="narrow">
-                <p class="mb-15">The redesign will launch soon to the wider Zooniverse Talk pages. After launch, we will monitor:</p>
+                <p class="mb-15">The redesign is in an extended beta ahead of a wider launch to the Zooniverse Talk pages. After launch, we will monitor:</p>
                 <ul class="mb-15">
                     <li>Where users hesitate or drop off</li>
                     <li>Whether tagging feels intuitive without instruction</li>
@@ -271,9 +287,8 @@
         <section class="section-white">
             <h2>The Outcome</h2>
             <div class="narrow">
-                <p>With clearer context and stronger pathways, the Subject page can move beyond a single interaction.</p>
-                <p>Casual users gain confidence to explore. Advanced users work more efficiently and contribute with better context.</p>
-                <p><strong>Scientific work stays careful and collaborative.</strong></p>
+                <p>With clearer context and paths to related subjects, the Subject page can become more than a single stop.</p>
+                <p>Casual users should feel more confident exploring, and advanced users can work faster with better context.</p>
             </div>
         </section>
 
@@ -286,7 +301,7 @@
                     <li><strong>Clear communication is part of the design role:</strong> I need to surface workflow risks earlier to avoid major UX disagreements.</li>
                     <li><strong>Feedback grows with exposure:</strong> More insight will come once the full experience is live.</li>
                 </ul>
-                <p class="mt-2 center"><em>Designing for discovery requires restraint. Sometimes the responsible choice is not adding more incentives, but giving curiosity room to unfold.</em></p>
+                <p class="mt-2 center"><em>Designing for discovery takes restraint. Often the better choice is to give curious people room to explore rather than add more incentives.</em></p>
             </div>
         </section>
     </main>
@@ -303,5 +318,8 @@
     </div>
 
     <script src="lightbox.js"></script>
+    <!-- Visitor analytics (GoatCounter: no cookies, no personal data) -->
+    <script data-goatcounter="https://seanmiller.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script src="theme.js" defer></script>
 </body>
 </html>

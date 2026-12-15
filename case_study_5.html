@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>AI-Guided Project Builder - Sean Miller UX Case Study</title>
     <meta name="description" content="Redesigning Zooniverse's decade-old project builder into a guided workflow with embedded AI writing assistance that helps researchers write for a general audience.">
     <meta name="author" content="Sean Miller">
@@ -24,6 +25,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stylesheet.css">
+    <script>
+        // Set the color theme before the page draws: saved choice first, otherwise the device setting
+        (function () {
+            var t;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -31,11 +41,17 @@
     <header>
         <nav>
             <a class="logo" href="index.html"><img src="Logos/SM_Logo_Navy.png" alt="Sean Miller — home" width="45" height="20"></a>
-            <ul class="nav-links">
-                <li><a href="index.html#work">Recent Work</a></li>
-                <li><a href="index.html#about">About</a></li>
-                <li><a href="index.html#experience">Experience</a></li>
-            </ul>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="index.html#work">Recent Work</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#resume">Resume</a></li>
+                </ul>
+                <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                </button>
+            </div>
         </nav>
     </header>
 
@@ -50,8 +66,6 @@
                 <div class="case-study-hero-text">
                     <div class="card-sponsors">
                         <img src="Logos/zooniverse-word-teal.png" alt="Zooniverse" class="card-sponsor-logo" width="420" height="48">
-                        <div class="card-sponsor-separator"></div>
-                        <img src="Logos/NSFlogo.png" alt="National Science Foundation" class="card-sponsor-logo logo-nsf" width="210" height="74">
                     </div>
                     
                     <h1>AI-Guided Project Builder</h1>
@@ -62,12 +76,16 @@
                             <span class="meta-value">Lead Product Designer</span>
                         </div>
                         <div class="meta-row">
+                            <span class="meta-label">Type:</span>
+                            <span class="meta-value">Self-initiated concept</span>
+                        </div>
+                        <div class="meta-row">
                             <span class="meta-label">Scope:</span>
                             <span class="meta-value">Internal prosumer builder tool with platform governance model, AI integration</span>
                         </div>
                         <div class="meta-row">
                             <span class="meta-label">Timeline:</span>
-                            <span class="meta-value">12 weeks</span>
+                            <span class="meta-value">2 weeks</span>
                         </div>
                     </div>
                 </div>
@@ -84,12 +102,12 @@
                 </div>
                 <div class="summary-col">
                     <h3>What I did</h3>
-                    <p>I reordered the builder into a guided sequence, brought it into the design system, and embedded AI writing help that drafts for researchers while leaving them in control.</p>
+                    <p>On my own initiative, I redesigned the builder as a guided sequence within the design system, with embedded AI writing help that drafts for researchers while leaving them in control.</p>
                 </div>
                 <div class="summary-col summary-result">
                     <h3><span>The result</span></h3>
-                    <span class="summary-status">From testing, before launch</span>
-                    <p>In moderated testing, reordering the steps alone <strong>noticeably cut task time</strong>, and AI drafts were edited but rarely discarded. The redesign also makes a <strong>tiered pricing model viable</strong>.</p>
+                    <span class="summary-status">Concept, not yet tested</span>
+                    <p>A complete end-to-end concept: a builder that <strong>guides researchers step by step</strong>, an AI pattern built on <strong>editing and trust</strong> rather than auto-generation, and a path to a <strong>tiered pricing model</strong>.</p>
                 </div>
             </div>
         </section>
@@ -100,7 +118,7 @@
             <div class="narrow">
                 <h2>The Challenge</h2>
                 <p class="lead-q">How might we help scientists build better projects faster, without asking them to become UX writers, product managers, or instructional designers?</p>
-                <p class="mt-15 center">The Zooniverse Lab is the internal project builder. Research teams use it to create scientific crowdsourcing projects that volunteers then help classify — tagging galaxies, transcribing historical documents, identifying wildlife, and more. These researchers are motivated but infrequent builders. They might create one or two projects over the course of their careers, not dozens.</p>
+                <p class="mt-15 center">The Zooniverse Lab is the internal project builder. Research teams use it to create scientific crowdsourcing projects that volunteers then help classify: tagging galaxies, transcribing historical documents, identifying wildlife, and more. These researchers are motivated but infrequent builders. They might create one or two projects over the course of their careers, not dozens.</p>
             </div>
         </section>
 
@@ -109,8 +127,8 @@
             <div class="narrow">
                 <h2>Setting the Context</h2>
                 <p>The audience's mindset is "I'm a scientist doing this once, carefully." They are not power users iterating daily.</p>
-                <p>When I began exploring AI integration with the team, it became clear that any AI features needed to feel like <strong>a knowledgeable guide</strong>, not a productivity boost. Tone, trust, and explainability matter more here than speed.</p>
-                <p><strong>This case study explains how we redesigned a decade-old tool to meet scientists where they are, and integrated AI in a way that builds trust rather than erodes it.</strong></p>
+                <p>When I began exploring how AI could fit into the builder, it became clear that any AI features needed to feel like <strong>a knowledgeable guide</strong>, not a productivity boost. Tone, trust, and explainability matter more here than speed.</p>
+                <p><strong>This self-initiated concept explores how a decade-old tool could meet scientists where they are, and how AI could be integrated in a way that builds trust rather than erodes it.</strong></p>
             </div>
         </section>
 
@@ -154,7 +172,7 @@
         <section class="section-colored">
             <h2>Guiding Principles</h2>
             <div class="wide mb-3">
-                <p class="center">To stay aligned across teams and features, we grounded the work in four principles:</p>
+                <p class="center">I grounded the concept in four principles:</p>
             </div>
             <div class="grid grid-4 wide mb-2">
                 <div class="principle">
@@ -175,7 +193,7 @@
                 </div>
             </div>
             <div class="narrow">
-                <p class="center italic">These principles shaped every decision — especially how and where AI was introduced.</p>
+                <p class="center italic">These principles mattered most when deciding how and where AI should appear.</p>
             </div>
         </section>
 
@@ -183,7 +201,7 @@
         <section class="section-white">
             <h2>Research: Guided by Experience</h2>
             <div class="wide">
-                <p class="full-width-text">I spoke with experienced builders, and observed live project-building sessions to understand how people actually moved through the tool.</p>
+                <p class="full-width-text">On an earlier project, I spoke with experienced builders and observed live project-building sessions. What I learned about how people actually move through the tool shaped this concept.</p>
                 
                 <div class="featured-item">
                     <img src="Images/Project%20Builder%20Journey%20Map.webp" 
@@ -194,7 +212,7 @@
                         <p>I heard:</p>
                         <ul class="italic">
                             <li>"There's no natural flow or guidance. The whole process feels overwhelming."</li>
-                            <li>"I'm a scientist — I don't know how to write for the general public."</li>
+                            <li>"I'm a scientist. I don't know how to write for the general public."</li>
                             <li>"I have complex data and I don't know how to communicate that simply."</li>
                             <li>"I wish the review process was more seamless and didn't take as long."</li>
                         </ul>
@@ -206,7 +224,7 @@
                     <h4 class="mt-15 mb-1">Key Insights</h4>
                     <ul>
                         <li><strong>Researchers lack scaffolding.</strong> The barrier is knowing what "good" looks like in this context.</li>
-                        <li><strong>Empty fields with no guidance kills momentum.</strong> No example, no hint, no AI assistance meant builders stalled and left.</li>
+                        <li><strong>Empty fields with no guidance kill momentum.</strong> No example, no hint, no AI assistance meant builders stalled and left.</li>
                         <li><strong>Review delays stemmed from preventable clarity issues.</strong> Better upstream writing meant faster downstream approval.</li>
                     </ul>
                 </div>
@@ -223,20 +241,20 @@
             <h2>The Solution: An AI-Guided Workflow</h2>
             <div class="narrow">
                 <h3 class="subhead mt-4">Reordered, Narrative Workflow</h3>
-                <p>I restructured the tabs into a story-like progression: define your research goal, describe the task for volunteers, upload and structure your data, configure classification workflows, then prepare for launch. Each section flowed logically from the previous one. Progress indicators clarified where builders were in the journey.</p>
+                <p>I restructured the tabs into a story-like progression: define your research goal, describe the task for volunteers, upload and structure your data, configure classification workflows, then prepare for launch. Each section flows logically from the previous one. Progress indicators show builders where they are in the process.</p>
                 <img src="Images/Project%20Builder%20Tasks.webp" 
                     alt="Building a Workflow" 
                    
                     class="featured-image lightbox-trigger rounded pb-2" width="2000" height="1125" loading="lazy" decoding="async">
                 <h3 class="subhead">AI as a Guided Writing Partner</h3>
-                <p>Instead of a generic "generate everything" feature, AI was embedded contextually. Researchers could input a short description of their study, target audience, and goals. From there, AI would draft volunteer-facing text and simplify jargon, suggest tutorial or field guide entries based on the task, and flag areas that might confuse non-experts.</p>
-                <p>Crucially, outputs were just a starting point. The tool provided reasoning hints — for example, "This sentence simplifies terminology for a general audience" — to build trust. Researchers remained in control.</p>
+                <p>Instead of a generic "generate everything" feature, AI appears in context. Researchers enter a short description of their study, target audience, and goals. From there, it drafts volunteer-facing text and simplifies jargon, suggests tutorial and field guide entries based on the task, and flags areas that might confuse non-experts.</p>
+                <p>Every output is only a starting point. The tool explains its suggestions, for example "This sentence simplifies terminology for a general audience" , so researchers can judge them. Researchers stay in control.</p>
                 <img src="Videos/AIDescriptionGenerator.webp" 
                     alt="AI Description Generator" 
                    
                     class="featured-image lightbox-trigger rounded pb-2" width="1280" height="720" loading="lazy" decoding="async">
                 <h3 class="subhead">Elevated Visual and Interaction Design</h3>
-                <p>The builder was brought into the current design system with clear hierarchy and branding, contextual help surfaces, and a professional visual tone. The tool now felt aligned with the broader platform and worthy of institutional research.</p>
+                <p>The concept brings the builder into the current design system with clear hierarchy and branding, contextual help surfaces, and a professional visual tone, so the tool feels aligned with the broader platform and worthy of institutional research.</p>
                 <img src="Images/Project%20Builder%20Workflows.webp" 
                     alt="Unified Design Language" 
                    
@@ -246,17 +264,16 @@
 
         <!-- Testing -->
         <section class="section-white">
-            <h2>Usability Testing</h2>
+            <h2>How I'd Validate It</h2>
             <div class="featured-item wide">
                 <div class="featured-content">
-                    <p>I led moderated sessions with both new and experienced builders. Participants were given realistic project-building tasks while I observed their navigation patterns, hesitation points, and questions.</p>
-                    <h4 class="mt-15 mb-1">What We Learned</h4>
+                    <p>This concept hasn't been tested with researchers yet. The next step would be moderated sessions with both new and experienced builders, working through realistic project-building tasks while I watch for navigation patterns, hesitation points, and questions.</p>
+                    <h4 class="mt-15 mb-1">What I'd Test</h4>
                     <ul>
-                        <li>Reordering the navigation tabs alone reduced task completion time noticeably. Researchers stopped second-guessing the sequence.</li>
-                        <li>Seeing progress indicators at each sections changed how participants felt about completing the project.</li>
-                        <li>Participants trusted AI more when they understood its role as a drafting assistant. The AI drafts were frequently edited, but rarely discarded.</li>
+                        <li><strong>Does the new order help?</strong> Compare task time and backtracking against the current builder.</li>
+                        <li><strong>Do progress indicators build momentum?</strong> Ask builders how close to finished they feel at each step.</li>
+                        <li><strong>Do researchers trust the AI drafts?</strong> Track how often drafts are kept, edited, or discarded. Drafts that get edited and kept mean the AI is helping; drafts that get thrown out mean it isn't.</li>
                     </ul>
-                    <p class="mt-1"><em>"This feels like someone finally thought about how we actually work."</em> — Experienced builder</p>
                 </div>
                 <img src="Videos/AIFieldGuideBuilder.webp" alt="Builder Annotations" class="lightbox-trigger img-fluid rounded" width="1280" height="720" loading="lazy" decoding="async">
             </div>
@@ -264,30 +281,30 @@
 
         <!-- Launch & Impact -->
         <section class="section-colored">
-            <h2>Launch: What We'll Be Watching</h2>
+            <h2>How I'd Measure Success</h2>
             <div class="full-width-text narrow">
-                <p>The redesign will launch soon to the full Zooniverse platform. We plan to actively promote the newly redesigned builder — particularly to research teams who previously started a project and abandoned it. Regaining that trust is as important as acquiring new users.</p>
-                <p><strong>After launch, we will monitor:</strong></p>
+                <p>If the redesign shipped, I'd promote it to research teams who started a project and abandoned it. Winning back their trust matters as much as attracting new users.</p>
+                <p><strong>After launch, I'd track:</strong></p>
                 <ul>
-                    <li><strong>Uptick in projects requesting review</strong> — an increase signals that more teams are reaching a build-complete state, which was hard to accomplish with the old tool.</li>
-                    <li><strong>AI component usage and downstream content quality</strong> — are teams using the AI drafting tools, and are those projects arriving at review in better shape?</li>
-                    <li><strong>Volunteer task performance on AI-assisted projects</strong> — do classification accuracy and completion rates remain consistent or improve when instructions were drafted with AI assistance?</li>
-                    <li><strong>Review cycle length</strong> — fewer revision rounds between research teams and the Zooniverse review team would indicate that upstream quality improvements are working.</li>
-                    <li><strong>Perceived task complexity</strong> — through exit surveys, we'll compare how volunteers rate the clarity of instructions on newly built projects versus older ones.</li>
+                    <li><strong>Uptick in projects requesting review</strong>: an increase would signal that more teams are reaching a build-complete state, which was hard to accomplish with the old tool.</li>
+                    <li><strong>AI component usage and downstream content quality</strong>: are teams using the AI drafting tools, and are those projects arriving at review in better shape?</li>
+                    <li><strong>Volunteer task performance on AI-assisted projects</strong>: do classification accuracy and completion rates remain consistent or improve when instructions were drafted with AI assistance?</li>
+                    <li><strong>Review cycle length</strong>: fewer revision rounds between research teams and the Zooniverse review team would indicate that upstream quality improvements are working.</li>
+                    <li><strong>Perceived task complexity</strong>: through exit surveys, compare how volunteers rate the clarity of instructions on newly built projects versus older ones.</li>
                 </ul>
-                <p class="mt-15">This is a significant update. The project builder has not changed since its original launch over a decade ago. For many researchers, this will be their first experience of Zooniverse — and we'll want to live up to their expectations.</p>
+                <p class="mt-15">The project builder has not changed since its original launch over a decade ago. For many researchers, it's their first real experience of Zooniverse, and it should live up to their expectations.</p>
             </div>
         </section>
 
         <!-- The Outcome -->
         <section class="section-white">
-            <h2>The Outcome</h2>
+            <h2>What the Concept Shows</h2>
             <div class="featured-item wide">
                 <div class="featured-content">
-                    <p>The full impact won't be known until after launch, but the directional signals from testing are encouraging. Researchers who had written off the builder as too frustrating re-engaged when shown the redesigned flow.</p>
-                    <p><strong>The combination of clearer structure, a modernized interface, and AI-assisted content creation addresses the three core failure modes simultaneously.</strong></p>
-                    <p>If the redesign succeeds as intended, the Zooniverse Lab will go from a tool researchers tolerate to one they recommend. The downstream effect is more projects, better volunteer experiences, and higher-quality scientific data — which is, ultimately, the whole point.</p>
-                    <p><em>There is also a monetization opportunity provided by the redesign. A tiered model becomes viable: a capable free tier for standard projects, and a paid tier that unlocks higher AI usage limits, priority review turnaround, and dedicated support.</em></p>
+                    <p>Without testing or launch data, I can't claim results yet. What the concept does show is a complete, buildable answer to the problems I saw in the current tool.</p>
+                    <p><strong>The combination of clearer structure, a modernized interface, and AI-assisted content creation addresses all three core failure modes at once.</strong></p>
+                    <p>If the redesign succeeds as intended, the Zooniverse Lab will go from a tool researchers tolerate to one they recommend. The downstream effect is more projects, better volunteer experiences, and higher-quality scientific data.</p>
+                    <p><em>The redesign also opens a monetization opportunity. A tiered model becomes viable: a capable free tier for standard projects, and a paid tier that unlocks higher AI usage limits, priority review turnaround, and dedicated support.</em></p>
                 </div>
                 <picture>
                 <source media="(max-width: 768px)" srcset="Images/Project%20Builder%20Screens.webp">
@@ -308,7 +325,7 @@
                     <li><strong>AI earns trust through restraint:</strong> Only use AI to fill in the blanks, then let researchers decide what content remains. Keeping them in control is what makes the feature credible.</li>
                     <li><strong>A decade of accumulated debt compounds:</strong> Issues in the old builder systematically discouraged the people it was meant to serve. Modernizing the experience required addressing structure, design, and intelligence at the same time.</li>
                 </ul>
-                <p class="mt-2 center"><em>This project changed how our team thinks about guidance in complex, high-stakes tools. Structure and scaffolding aren't handholding — they're respect for the user's time and expertise.</em></p>
+                <p class="mt-2 center"><em>Working through this concept changed how I think about guidance in complex, high-stakes tools. Good structure isn't handholding. It respects the user's time and expertise.</em></p>
                 <p class="center medium mt-15">Good AI doesn't replace the expert. It gives the expert a better starting point.</p>
             </div>
         </section>
@@ -326,5 +343,8 @@
     </div>
 
     <script src="lightbox.js"></script>
+    <!-- Visitor analytics (GoatCounter: no cookies, no personal data) -->
+    <script data-goatcounter="https://seanmiller.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    <script src="theme.js" defer></script>
 </body>
 </html>
