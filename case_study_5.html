@@ -23,7 +23,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono&family=Permanent+Marker&family=Russo+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stylesheet.css">
     <script>
         // Set the color theme before the page draws: saved choice first, otherwise the device setting
@@ -43,7 +43,7 @@
             <a class="logo" href="index.html"><img src="Logos/SM_Logo_Navy.png" alt="Sean Miller — home" width="45" height="20"></a>
             <div class="nav-right">
                 <ul class="nav-links">
-                    <li><a href="index.html#work">Recent Work</a></li>
+                    <li><a href="index.html#work">Work</a></li>
                     <li><a href="index.html#about">About</a></li>
                     <li><a href="index.html#resume">Resume</a></li>
                 </ul>
@@ -72,19 +72,23 @@
                     
                     <div class="case-study-meta">
                         <div class="meta-row">
-                            <span class="meta-label">Role:</span>
+                            <span class="meta-label">Role</span>
                             <span class="meta-value">Lead Product Designer</span>
                         </div>
                         <div class="meta-row">
-                            <span class="meta-label">Type:</span>
+                            <span class="meta-label">Team</span>
+                            <span class="meta-value">Solo designer</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="meta-label">Type</span>
                             <span class="meta-value">Self-initiated concept</span>
                         </div>
                         <div class="meta-row">
-                            <span class="meta-label">Scope:</span>
+                            <span class="meta-label">Scope</span>
                             <span class="meta-value">Internal prosumer builder tool with platform governance model, AI integration</span>
                         </div>
                         <div class="meta-row">
-                            <span class="meta-label">Timeline:</span>
+                            <span class="meta-label">Timeline</span>
                             <span class="meta-value">2 weeks</span>
                         </div>
                     </div>
@@ -132,12 +136,12 @@
             </div>
         </section>
 
-        <img alt="" src="Images/Project%20Builder%20Visual%20Break.webp"
+        <img alt="" src="Images/Project%20Builder%20Visual%20Break.webp" data-dark-src="Images/Project%20Builder%20Visual%20Break-dark.webp"
             class="featured-image break-img" width="2000" height="400" loading="lazy" decoding="async">
 
         <!-- What was Broken -->
         <section class="section-white">
-            <h2>What Was Broken</h2>
+            <h2 class="h-wide">What Was Broken</h2>
             <div class="grid grid-3 wide">
                 <div class="problem-card solid">
                     <h4>Inefficient Workflow Order</h4>
@@ -159,9 +163,12 @@
 
         <div class="featured-image mt-3">
                 <figure>
-                    <img src="Images/Project%20Builder%20Old%20Page%20Designs.webp"
+                    <div class="marked">
+                        <span class="mark-tag" aria-hidden="true"><span class="mark-word">Before</span><svg viewBox="0 0 40 30" aria-hidden="true"><path pathLength="1" d="M2 6 C 16 4, 28 10, 34 24"/><path pathLength="1" d="M26 21 L35 26 L37 16"/></svg></span>
+                        <img src="Images/Project%20Builder%20Old%20Page%20Designs.webp"
                     alt="The old page designs" 
-                     class="featured-image break-img mw-800" width="1600" height="900" loading="lazy" decoding="async">
+                     class="featured-image break-img mw-800" width="2000" height="1125" loading="lazy" decoding="async">
+                    </div>
                     <figcaption>
                         The Old Page Designs
                     </figcaption>    
@@ -204,7 +211,7 @@
                 <p class="full-width-text">On an earlier project, I spoke with experienced builders and observed live project-building sessions. What I learned about how people actually move through the tool shaped this concept.</p>
                 
                 <div class="featured-item">
-                    <img src="Images/Project%20Builder%20Journey%20Map.webp" 
+                    <img src="Images/Project%20Builder%20Journey%20Map.webp" data-dark-src="Images/Project%20Builder%20Journey%20Map-dark.webp" 
                     alt="Journey Mapping" 
                     class="featured-image lightbox-trigger" width="1810" height="1125" loading="lazy" decoding="async">
                     <div class="featured-content">
@@ -231,10 +238,10 @@
             </div>
         </section>
 
-        <img src="Images/Project%20Builder%20Start.webp" 
-                    alt="Starting a New Project" 
-                   
-                    class="featured-image lightbox-trigger rounded" width="2000" height="1125" loading="lazy" decoding="async">
+        <div class="marked">
+            <span class="mark-tag" aria-hidden="true"><span class="mark-word">After</span><svg viewBox="0 0 40 30" aria-hidden="true"><path pathLength="1" d="M2 6 C 16 4, 28 10, 34 24"/><path pathLength="1" d="M26 21 L35 26 L37 16"/></svg></span>
+            <img src="Images/Project%20Builder%20Start.webp" alt="Starting a New Project" class="featured-image lightbox-trigger rounded" width="2000" height="1125" loading="lazy" decoding="async">
+        </div>
 
         <!-- The Solution -->
         <section class="section-colored">
@@ -264,7 +271,7 @@
 
         <!-- Testing -->
         <section class="section-white">
-            <h2>How I'd Validate It</h2>
+            <h2 class="h-wide">How I'd Validate It</h2>
             <div class="featured-item wide">
                 <div class="featured-content">
                     <p>This concept hasn't been tested with researchers yet. The next step would be moderated sessions with both new and experienced builders, working through realistic project-building tasks while I watch for navigation patterns, hesitation points, and questions.</p>
@@ -298,7 +305,7 @@
 
         <!-- The Outcome -->
         <section class="section-white">
-            <h2>What the Concept Shows</h2>
+            <h2 class="h-wide">What the Concept Shows</h2>
             <div class="featured-item wide">
                 <div class="featured-content">
                     <p>Without testing or launch data, I can't claim results yet. What the concept does show is a complete, buildable answer to the problems I saw in the current tool.</p>
@@ -347,5 +354,6 @@
     <script data-goatcounter="https://seanmiller.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <script src="theme.js" defer></script>
     <script src="nav.js" defer></script>
+    <script src="depth.js" defer></script>
 </body>
 </html>

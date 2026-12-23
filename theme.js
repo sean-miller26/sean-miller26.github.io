@@ -16,8 +16,18 @@
     } catch (e) { /* storage unavailable: the choice lasts for this page only */ }
   }
 
+  // Images with a dark-mode version: <img src="x.webp" data-dark-src="x-dark.webp">
+  function swapImages(theme) {
+    document.querySelectorAll('img[data-dark-src]').forEach(img => {
+      if (!img.dataset.lightSrc) img.dataset.lightSrc = img.getAttribute('src');
+      const want = theme === 'dark' ? img.dataset.darkSrc : img.dataset.lightSrc;
+      if (img.getAttribute('src') !== want) img.setAttribute('src', want);
+    });
+  }
+
   function apply(theme) {
     root.dataset.theme = theme;
+    swapImages(theme);
     document.querySelectorAll('.theme-toggle').forEach(btn => {
       const next = theme === 'dark' ? 'light' : 'dark';
       btn.setAttribute('aria-label', `Switch to ${next} mode`);

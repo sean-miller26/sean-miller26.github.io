@@ -23,7 +23,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=IBM+Plex+Mono&family=Permanent+Marker&family=Russo+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="stylesheet.css">
     <script>
         // Set the color theme before the page draws: saved choice first, otherwise the device setting
@@ -43,7 +43,7 @@
             <a class="logo" href="index.html"><img src="Logos/SM_Logo_Navy.png" alt="Sean Miller — home" width="45" height="20"></a>
             <div class="nav-right">
                 <ul class="nav-links">
-                    <li><a href="index.html#work">Recent Work</a></li>
+                    <li><a href="index.html#work">Work</a></li>
                     <li><a href="index.html#about">About</a></li>
                     <li><a href="index.html#resume">Resume</a></li>
                 </ul>
@@ -73,15 +73,15 @@
                     
                     <div class="case-study-meta">
                         <div class="meta-row">
-                            <span class="meta-label">Role:</span>
+                            <span class="meta-label">Role</span>
                             <span class="meta-value">Lead Product Designer</span>
                         </div>
                         <div class="meta-row">
-                            <span class="meta-label">Scope:</span>
+                            <span class="meta-label">Scope</span>
                             <span class="meta-value">Subject pages, tagging, exploration pathways, discussion touchpoints</span>
                         </div>
                         <div class="meta-row">
-                            <span class="meta-label">Timeline:</span>
+                            <span class="meta-label">Timeline</span>
                             <span class="meta-value">8 weeks</span>
                         </div>
                     </div>
@@ -122,9 +122,12 @@
         
         <div class="featured-image mt-3">
                 <figure>
-                    <img src="Images/Exploration%20Old%20Design.webp"
+                    <div class="marked">
+                        <span class="mark-tag" aria-hidden="true"><span class="mark-word">Before</span><svg viewBox="0 0 40 30" aria-hidden="true"><path pathLength="1" d="M2 6 C 16 4, 28 10, 34 24"/><path pathLength="1" d="M26 21 L35 26 L37 16"/></svg></span>
+                        <img src="Images/Exploration%20Old%20Design.webp"
                     alt="The old page design" 
                      class="featured-image break-img mw-800" width="1600" height="900" loading="lazy" decoding="async">
+                    </div>
                     <figcaption>
                         The Old Page Design
                     </figcaption>    
@@ -148,7 +151,7 @@
 
         <!-- What Was Broken -->
         <section class="section-colored">
-            <h2>What Was Broken</h2>
+            <h2 class="h-wide">What Was Broken</h2>
             <div class="grid grid-3 wide">
                 <div class="problem-card">
                     <h4>Sparse Interface</h4>
@@ -182,7 +185,7 @@
 
         <!-- Guiding Principles -->
         <section class="section-colored">
-            <h2>Guiding Principles</h2>
+            <h2 class="h-wide">Guiding Principles</h2>
             <div class="grid grid-4 wide mb-2">
                 <div class="principle">
                     <div class="principle-title">Engaging</div>
@@ -205,7 +208,7 @@
 
         <!-- Research -->
         <section class="section-white">
-            <h2>Research: Learning From Power Users</h2>
+            <h2 class="h-wide">Research: Learning From Power Users</h2>
             <div class="featured-item wide">
                 <img src="Images/User%20flows.webp" 
                 alt="Brainstorming Workshop" 
@@ -246,7 +249,7 @@
 
         <!-- Testing -->
         <section class="section-white">
-            <h2>Testing: Learning Where Expectations Break</h2>
+            <h2 class="h-wide">Testing: Learning Where Expectations Break</h2>
             <div class="featured-item wide">
                 <div class="featured-content">
                     <p>Over two months, we tested the redesign with two projects and worked closely with research leads. Every participant had access to a feedback form, which has gathered about 60 responses so far, alongside qualitative reactions and detailed usability notes.</p>
@@ -322,5 +325,6 @@
     <script data-goatcounter="https://seanmiller.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <script src="theme.js" defer></script>
     <script src="nav.js" defer></script>
+    <script src="depth.js" defer></script>
 </body>
 </html>
