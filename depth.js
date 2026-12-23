@@ -66,32 +66,63 @@
     }
   }
 
-  // Exploded view: switch which page is taken apart
+  // Exploded view: switch which page is taken apart. The new page's layers are loaded and decoded first,
+  // then cross-fade in over the old ones, so nothing blinks out in between.
   document.querySelectorAll('.exploded').forEach(ex => {
     const stack = ex.querySelector('.exploded-stack');
     const buttons = ex.querySelectorAll('.exploded-switch button');
-    buttons.forEach(btn => btn.addEventListener('click', () => {
+    const sets = [...buttons].map(b => b.dataset.set);
+    const srcFor = (img, set, dark) => {
+      const light = img.getAttribute('data-src-' + set);
+      return img.hasAttribute('data-dark-src') && dark ? light.replace(/\.webp$/, '-dark.webp') : light;
+    };
+    // fetch the other pages' layers ahead of time, once the section is close
+    const warm = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      sets.forEach(set => ex.querySelectorAll('img[data-src-' + set + ']').forEach(img => {
+        const pre = new Image(); pre.src = srcFor(img, set, dark);
+      }));
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { warm(); io.disconnect(); } }, { rootMargin: '800px 0px' });
+      io.observe(ex);
+    } else { warm(); }
+
+    let job = 0;
+    buttons.forEach(btn => btn.addEventListener('click', async () => {
       if (btn.getAttribute('aria-pressed') === 'true') return;
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      const set = btn.dataset.set;
-      ex.classList.add('is-swapping');
-      setTimeout(() => {
-        const dark = document.documentElement.dataset.theme === 'dark';
-        ex.querySelectorAll('img[data-src-' + set + ']').forEach(img => {
-          const light = img.getAttribute('data-src-' + set);
-          if (img.hasAttribute('data-dark-src')) {
-            // see-through layers have a version per theme: keep theme.js's swap in step
-            const darkSrc = light.replace(/\.webp$/, '-dark.webp');
-            img.dataset.lightSrc = light; img.dataset.darkSrc = darkSrc;
-            img.src = dark ? darkSrc : light;
-          } else {
-            img.src = light;
-          }
-          img.alt = img.getAttribute('data-alt-' + set) || img.alt;
-        });
-        stack.style.setProperty('--ratio', btn.dataset.ratio);
-        setTimeout(() => ex.classList.remove('is-swapping'), 60);
-      }, reduceMotion ? 0 : 250);
+      const set = btn.dataset.set, me = ++job;
+      const dark = document.documentElement.dataset.theme === 'dark';
+      ex.querySelectorAll('.xf-in').forEach(n => n.remove());      // a switch already under way gives way to this one
+      const imgs = [...ex.querySelectorAll('img[data-src-' + set + ']')];
+      const incoming = imgs.map(img => {
+        const next = srcFor(img, set, dark);
+        if (img.hasAttribute('data-dark-src')) {   // keep theme.js's light / dark swap in step
+          img.dataset.lightSrc = img.getAttribute('data-src-' + set);
+          img.dataset.darkSrc = img.dataset.lightSrc.replace(/\.webp$/, '-dark.webp');
+        }
+        const n = document.createElement('img');
+        n.className = 'xf-in'; n.alt = ''; n.setAttribute('aria-hidden', 'true'); n.decoding = 'async';
+        n.src = next;
+        img.after(n);
+        return { img, n, next, alt: img.getAttribute('data-alt-' + set) || img.alt };
+      });
+      await Promise.all(incoming.map(({ n }) => n.decode().catch(() => {})));
+      if (me !== job) return;
+      stack.style.setProperty('--ratio', btn.dataset.ratio);
+      requestAnimationFrame(() => incoming.forEach(({ img, n }) => { n.classList.add('is-in'); img.classList.add('is-out'); }));
+      await new Promise(r => setTimeout(r, reduceMotion ? 0 : 420));
+      if (me !== job) return;
+      await Promise.all(incoming.map(({ img, next, alt }) => { img.src = next; img.alt = alt; return img.decode().catch(() => {}); }));
+      if (me !== job) return;
+      incoming.forEach(({ img, n }) => {
+        img.style.transition = 'none';            // snap back under the new layer, which is identical by now
+        img.classList.remove('is-out');
+        void img.offsetWidth;
+        n.remove();
+        img.style.transition = '';
+      });
     }));
   });
 

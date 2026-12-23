@@ -1075,7 +1075,9 @@ main figcaption.cap-flush { margin-top: 0.35rem; margin-bottom: 1rem; }
   width: min(calc(min(66vh, 620px) * var(--ratio)), 58vw);
   aspect-ratio: var(--ratio);
   transform-style: preserve-3d;
-  transform: translateY(calc(var(--p) * 30%)) scale(calc(1 - var(--p) * 0.42)) rotateX(calc(var(--p) * 58deg)) rotateZ(calc(var(--p) * -38deg));
+  --shrink: 0.42;   /* how much smaller the stack gets as it comes apart */
+  --shift-x: 0%;    /* phones: slides left as it comes apart, to leave room for the labels */
+  transform: translate(calc(var(--p) * var(--shift-x)), calc(var(--p) * 30%)) scale(calc(1 - var(--p) * var(--shrink))) rotateX(calc(var(--p) * 58deg)) rotateZ(calc(var(--p) * -38deg));
   transition: width 0.5s var(--ease-out);
 }
 .exploded-layer {
@@ -1094,7 +1096,10 @@ main figcaption.cap-flush { margin-top: 0.35rem; margin-bottom: 1rem; }
   transition: opacity 0.25s ease;
 }
 .exploded-layer.is-contain > img { object-fit: contain; object-position: center; padding: 8%; }
-.exploded.is-swapping .exploded-layer > img { opacity: 0; }
+/* switching pages: the next page's layer, already decoded, cross-fades in over the current one */
+.exploded-layer > img.xf-in { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease; }
+.exploded-layer > img.xf-in.is-in { opacity: 1; }
+.exploded-layer > img.is-out { opacity: 0; transition: opacity 0.4s ease; }
 /* Tokens and components float on see-through sheets, marked out with a drafting outline */
 .exploded-layer.is-clear {
   background: rgba(31, 79, 138, 0.04);
@@ -1123,10 +1128,20 @@ main figcaption.cap-flush { margin-top: 0.35rem; margin-bottom: 1rem; }
   text-align: center; font: 0.75rem/1.4 var(--font-mono); color: var(--color-text-light);
   transition: opacity 0.3s ease;
 }
+/* Phones: the page starts as large as the screen allows, then shrinks and slides left as it
+   comes apart so the labels fit beside it */
 @media (max-width: 700px) {
   .exploded-run { height: 170vh; }
-  .exploded-stack { width: min(calc(60vh * var(--ratio)), 52vw); }
+  /* the stage runs edge to edge, so a tilting corner slides off the screen instead of being cut short */
+  .exploded-stage { padding-top: 3.5rem; width: 100vw; margin-left: calc(50% - 50vw); }
+  .exploded-stack {
+    width: min(calc((100svh - var(--header-h) - 10rem) * var(--ratio)), calc(100vw - 4.5rem));
+    --shrink: 0.45;
+    --shift-x: -11%;
+  }
   .exploded-label small { display: none; }
+  .exploded-label b { font-size: 0.95rem; }
+  .exploded-label::before { width: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .exploded-run { height: auto; }
@@ -1408,6 +1423,11 @@ footer { border-top: 1px solid var(--color-line); }
 .case-study-hero { translate: 0 var(--parallax-top, 0px); }
 .case-study-hero-image { animation: slideFromLeft 0.7s var(--ease-out) 0.05s both; }
 .case-study-hero-text  { animation: slideFromRight 0.7s var(--ease-out) 0.05s both; }
+/* phones: rise into place instead, since a slide in from the side briefly widens the page */
+@media (max-width: 700px) {
+  .case-study-hero-image,
+  .case-study-hero-text { animation-name: fadeUp; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
