@@ -141,7 +141,7 @@
         let p = Math.min(1, Math.max(0, (headerH - r.top) / (span * 0.88)));   // fully apart just before the section ends
         p = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;   // ease in and out
         const stack = run.querySelector('.exploded-stack');
-        stack.style.setProperty('--gap', (stack.offsetHeight * 0.42).toFixed(0) + 'px');   // layers part by a share of their height
+        stack.style.setProperty('--gap', (stack.offsetHeight * 0.36).toFixed(0) + 'px');   // layers part by a share of their height
         stack.style.setProperty('--p', p.toFixed(3));
         const hint = run.querySelector('.exploded-hint');
         if (hint) hint.style.opacity = p > 0.9 ? 0 : 1;

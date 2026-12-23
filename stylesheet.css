@@ -1072,12 +1072,12 @@ main figcaption.cap-flush { margin-top: 0.35rem; margin-bottom: 1rem; }
 .exploded-stack {
   --p: 0;
   position: relative;
-  width: min(calc(min(66vh, 620px) * var(--ratio)), 58vw);
+  width: min(calc(min(70vh, 660px) * var(--ratio)), 62vw);
   aspect-ratio: var(--ratio);
   transform-style: preserve-3d;
-  --shrink: 0.42;   /* how much smaller the stack gets as it comes apart */
+  --shrink: 0.36;   /* how much smaller the stack gets as it comes apart */
   --shift-x: 0%;    /* phones: slides left as it comes apart, to leave room for the labels */
-  transform: translate(calc(var(--p) * var(--shift-x)), calc(var(--p) * 30%)) scale(calc(1 - var(--p) * var(--shrink))) rotateX(calc(var(--p) * 58deg)) rotateZ(calc(var(--p) * -38deg));
+  transform: translate(calc(var(--p) * var(--shift-x)), calc(var(--p) * 25%)) scale(calc(1 - var(--p) * var(--shrink))) rotateX(calc(var(--p) * 58deg)) rotateZ(calc(var(--p) * -38deg));
   transition: width 0.5s var(--ease-out);
 }
 .exploded-layer {
@@ -1096,33 +1096,36 @@ main figcaption.cap-flush { margin-top: 0.35rem; margin-bottom: 1rem; }
   transition: opacity 0.25s ease;
 }
 .exploded-layer.is-contain > img { object-fit: contain; object-position: center; padding: 8%; }
+.exploded-layer.is-left > img { object-position: left center; }   /* components line up on the left edge */
 /* switching pages: the next page's layer, already decoded, cross-fades in over the current one */
 .exploded-layer > img.xf-in { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease; }
 .exploded-layer > img.xf-in.is-in { opacity: 1; }
 .exploded-layer > img.is-out { opacity: 0; transition: opacity 0.4s ease; }
-/* Tokens and components float on see-through sheets, marked out with a drafting outline */
+/* Tokens and components float on see-through sheets, marked out with a fine outline */
 .exploded-layer.is-clear {
   background: rgba(31, 79, 138, 0.04);
-  outline: 1px dashed var(--color-line-strong);
+  outline: 1px solid var(--color-line);
   outline-offset: -1px;
   box-shadow: none;
 }
 [data-theme="dark"] .exploded-layer.is-clear { background: rgba(255, 255, 255, 0.04); }
 /* labels stand up and face the reader while the stack is tilted */
 .exploded-label {
-  position: absolute; left: 100%; top: 90%;
+  position: absolute; left: 100%; top: 75%;   /* partway up each layer's edge: the text sits in the wedge between layers */
   margin: 0;
   display: flex; align-items: center; gap: 10px;
   transform-origin: left center;
-  transform: rotateZ(calc(var(--p) * 38deg)) rotateX(calc(var(--p) * -58deg)) translateY(-50%);
+  /* centred on the anchor first, then turned about it, so the leader line starts right on the layer's edge */
+  transform: translateY(-50%) rotateZ(calc(var(--p) * 38deg)) rotateX(calc(var(--p) * -58deg));
   opacity: clamp(0, calc((var(--p) - 0.55) * 4), 1);
   white-space: nowrap;
   pointer-events: none;
 }
-.exploded-label::before { content: ''; width: clamp(28px, 5vw, 70px); height: 1px; background: var(--color-line-strong); }
+.exploded-label::before { content: ''; width: clamp(24px, 3.5vw, 48px); height: 1px; background: var(--color-line); }
 .exploded-label::after { content: ''; position: absolute; left: -3px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--color-line-strong); }
-.exploded-label b { display: block; font: 400 clamp(1rem, 2vw, 1.4rem)/1 var(--font-marker); color: var(--color-blueprint); }
-.exploded-label small { display: block; font: 0.7rem/1.3 var(--font-mono); color: var(--color-text-light); margin-top: 4px; }
+.exploded-label > span { display: block; }   /* name, with its explainer stacked underneath */
+.exploded-label b { display: block; font: 400 clamp(1.25rem, 2.4vw, 1.75rem)/1 var(--font-marker); color: var(--color-blueprint); }
+.exploded-label small { display: block; font: 0.72rem/1.3 var(--font-mono); color: var(--color-text-light); margin-top: 5px; }
 .exploded-hint {
   position: absolute; bottom: 3vh; left: 0; right: 0; margin: 0;
   text-align: center; font: 0.75rem/1.4 var(--font-mono); color: var(--color-text-light);
@@ -1136,12 +1139,12 @@ main figcaption.cap-flush { margin-top: 0.35rem; margin-bottom: 1rem; }
   .exploded-stage { padding-top: 3.5rem; width: 100vw; margin-left: calc(50% - 50vw); }
   .exploded-stack {
     width: min(calc((100svh - var(--header-h) - 10rem) * var(--ratio)), calc(100vw - 4.5rem));
-    --shrink: 0.45;
-    --shift-x: -11%;
+    --shrink: 0.38;
+    --shift-x: -13%;
   }
-  .exploded-label small { display: none; }
-  .exploded-label b { font-size: 0.95rem; }
-  .exploded-label::before { width: 22px; }
+  .exploded-label b { font-size: 1.1rem; }
+  .exploded-label small { font-size: 0.6rem; margin-top: 3px; }
+  .exploded-label::before { width: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .exploded-run { height: auto; }
