@@ -9,16 +9,11 @@
   const hoverPointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   // Blueprint to build (home cards): a line drawing, with a lens that shows the finished screen.
-  // Mouse: the lens follows the cursor. Touch: the drawing fills in as the card scrolls into view.
+  // Mouse: the lens follows the cursor. Touch: a window held still in the middle of the screen shows the
+  // finished screen, so each card turns real as it scrolls through it and back to a drawing after.
   const cards = document.querySelectorAll('.sheet-img[data-lines]');
   if (cards.length && !(reduceMotion && !hoverPointer)) {
-    const reveal = 'IntersectionObserver' in window && !hoverPointer ? new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.intersectionRatio < 0.6) return;
-        e.target.classList.add('is-open');
-        reveal.unobserve(e.target);
-      });
-    }, { threshold: [0.6] }) : null;
+    const banded = [];
     cards.forEach(box => {
       const key = box.dataset.lines;
       const real = box.querySelector('img');
@@ -47,12 +42,28 @@
           box.classList.add('is-lit');
         });
         box.addEventListener('pointerleave', () => box.classList.remove('is-lit'));
-      } else if (reveal) {
-        reveal.observe(box);
       } else {
-        box.classList.add('is-open');
+        box.classList.add('bp-band');
+        banded.push(box);
       }
     });
+    if (banded.length) {
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const vh = window.innerHeight;
+        const a = vh * 0.3, b = vh * 0.7;        // the window: the middle 40% of the screen
+        banded.forEach(box => {
+          const r = box.getBoundingClientRect();
+          if (r.bottom < -40 || r.top > vh + 40) return;
+          box.style.setProperty('--ba', (a - r.top).toFixed(1) + 'px');
+          box.style.setProperty('--bb', (b - r.top).toFixed(1) + 'px');
+        });
+      };
+      window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
   }
 
   // Exploded view: switch which page is taken apart

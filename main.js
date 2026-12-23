@@ -5,7 +5,7 @@
 document.querySelectorAll('.copy-email').forEach(link => {
   const label = link.querySelector('.copy-email-label');
   const status = document.getElementById('copy-status');
-  const original = label.textContent;
+  const original = label.innerHTML;   // the full address, or just "Email" on phones
   let timer;
 
   link.addEventListener('click', async e => {
@@ -13,12 +13,12 @@ document.querySelectorAll('.copy-email').forEach(link => {
     e.preventDefault();
     try {
       await navigator.clipboard.writeText(link.dataset.email);
-      label.textContent = 'Copied to clipboard';
+      label.innerHTML = '<span class="email-long">Copied to clipboard</span><span class="email-short">Copied</span>';
       link.classList.add('copied');
       if (status) status.textContent = 'Email address copied to clipboard';
       clearTimeout(timer);
       timer = setTimeout(() => {
-        label.textContent = original;
+        label.innerHTML = original;
         link.classList.remove('copied');
         if (status) status.textContent = '';
       }, 2000);
